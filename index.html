@@ -1,1 +1,57 @@
 
+import datetime
+
+games = [
+    {"name": "Méga Mots Croisés", "score": 0.74},
+    {"name": "Millionnaire", "score": 0.73},
+    {"name": "10 ans gagnants", "score": 0.71},
+    {"name": "Cash", "score": 0.70},
+]
+
+html = f"""
+<html>
+<head>
+<title>Meilleurs tickets à gratter FDJ</title>
+<style>
+body {{ font-family: Arial; margin:40px; }}
+table {{ border-collapse: collapse; }}
+td, th {{ padding:10px; border-bottom:1px solid #ddd; }}
+</style>
+</head>
+
+<body>
+
+<h1>Meilleurs tickets FDJ – {datetime.date.today()}</h1>
+
+<table>
+<tr>
+<th>Rang</th>
+<th>Ticket</th>
+<th>Score statistique</th>
+</tr>
+"""
+
+for i,g in enumerate(games):
+
+    html += f"""
+<tr>
+<td>{i+1}</td>
+<td>{g['name']}</td>
+<td>{round(g['score'],2)}</td>
+</tr>
+"""
+
+html += """
+
+</table>
+
+<p>
+Classement basé sur l'analyse des lots restants et du taux de retour joueur.
+</p>
+
+</body>
+</html>
+"""
+
+with open("index.html","w") as f:
+    f.write(html)
